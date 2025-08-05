@@ -10,6 +10,12 @@ export default function SignatureItems() {
     }
   };
 
+  const handleBuyWhatsApp = (itemName: string, itemPrice: string) => {
+    const message = `Hello! I'd like to buy ${itemName} (${itemPrice}) from Kaypee Bakery. Could you please confirm availability and total cost?`;
+    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
   return (
     <section className="py-20 bg-white" data-testid="signature-items-section">
       <div className="container mx-auto px-4">
@@ -41,17 +47,26 @@ export default function SignatureItems() {
                 {item.name}
               </h3>
               <p className="text-gray-600 mb-4">{item.description}</p>
-              <div className="flex justify-between items-center">
+              <div className="space-y-3">
                 <p className="text-[hsl(var(--accent))] font-bold text-xl" data-testid={`price-${item.id}`}>
                   {item.price}
                 </p>
-                <Button 
-                  onClick={() => handleOrderItem(item.name)}
-                  className="bg-[hsl(var(--accent))] text-white hover:bg-[hsl(var(--rich-brown))] transition-colors"
-                  data-testid={`button-order-${item.id}`}
-                >
-                  Order Now
-                </Button>
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={() => handleBuyWhatsApp(item.name, item.price)}
+                    className="flex-1 bg-green-500 text-white hover:bg-green-600 transition-colors"
+                    data-testid={`button-buy-${item.id}`}
+                  >
+                    🛒 Buy
+                  </Button>
+                  <Button 
+                    onClick={() => handleOrderItem(item.name)}
+                    className="flex-1 bg-[hsl(var(--accent))] text-white hover:bg-[hsl(var(--rich-brown))] transition-colors"
+                    data-testid={`button-order-${item.id}`}
+                  >
+                    Order
+                  </Button>
+                </div>
               </div>
             </div>
           ))}

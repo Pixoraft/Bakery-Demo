@@ -16,8 +16,28 @@ export default function Menu() {
     selectedCategory === "all" || item.category === selectedCategory
   ) || [];
 
-  const handleOrderItem = (itemName: string) => {
-    const message = `Hello! I'd like to order ${itemName} from Kaypee Bakery. Could you please confirm availability and total cost?`;
+  const handleOrderItem = (itemName: string, itemPrice: number) => {
+    const message = `Hello! I'd like to order ${itemName} (₹${itemPrice}) from Kaypee Bakery. Could you please confirm availability and total cost?`;
+    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
+
+  const handleViewProduct = (item: MenuItem) => {
+    // Create detailed WhatsApp message with full product info
+    const message = `Hello! I'd like to know more about ${item.name}:
+
+📝 Product: ${item.name}
+💰 Price: ₹${item.price}
+📋 Description: ${item.description}
+🏷️ Category: ${item.category}
+
+Could you please provide:
+- Current availability
+- Ingredients/customization options
+- Delivery time
+- Any special offers
+
+Thank you!`;
     const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -81,17 +101,36 @@ export default function Menu() {
                   {item.name}
                 </h3>
                 <p className="text-gray-600 mb-4">{item.description}</p>
-                <div className="flex justify-between items-center">
-                  <span className="text-[hsl(var(--accent))] font-bold text-xl" data-testid={`price-${item.id}`}>
-                    ₹{item.price}
-                  </span>
-                  <Button 
-                    onClick={() => handleOrderItem(item.name)}
-                    className="bg-[hsl(var(--accent))] text-white hover:bg-[hsl(var(--rich-brown))] transition-colors"
-                    data-testid={`button-order-${item.id}`}
-                  >
-                    Order Now
-                  </Button>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="text-[hsl(var(--accent))] font-bold text-xl" data-testid={`price-${item.id}`}>
+                      ₹{item.price}
+                    </span>
+                    <Button 
+                      onClick={() => handleViewProduct(item)}
+                      variant="outline"
+                      className="border-[hsl(var(--accent))] text-[hsl(var(--accent))] hover:bg-[hsl(var(--accent))] hover:text-white transition-colors"
+                      data-testid={`button-view-${item.id}`}
+                    >
+                      📞 Get Details
+                    </Button>
+                  </div>
+                  <div className="flex gap-2">
+                    <Button 
+                      onClick={() => handleOrderItem(item.name, Number(item.price))}
+                      className="flex-1 bg-green-500 text-white hover:bg-green-600 transition-colors"
+                      data-testid={`button-buy-${item.id}`}
+                    >
+                      🛒 Buy on WhatsApp
+                    </Button>
+                    <Button 
+                      onClick={() => handleOrderItem(item.name, Number(item.price))}
+                      className="flex-1 bg-[hsl(var(--accent))] text-white hover:bg-[hsl(var(--rich-brown))] transition-colors"
+                      data-testid={`button-order-${item.id}`}
+                    >
+                      Order Now
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>

@@ -15,9 +15,9 @@ import WhatsAppButton from "./components/whatsapp-button";
 
 function Router() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-white">
       <Navigation />
-      <main className="flex-1">
+      <main className="flex-1 relative">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/menu" component={Menu} />
