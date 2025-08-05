@@ -169,7 +169,7 @@ Please confirm availability and total cost. Thank you!`;
                           <FormLabel className="text-[hsl(var(--rich-brown))] font-semibold">
                             Occasion (Optional)
                           </FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
                             <FormControl>
                               <SelectTrigger 
                                 className="border-2 border-gray-200 rounded-xl focus:border-[hsl(var(--accent))]"
@@ -228,6 +228,7 @@ Please confirm availability and total cost. Thank you!`;
                             placeholder="Any special requirements, decorations, or delivery instructions..."
                             className="border-2 border-gray-200 rounded-xl focus:border-[hsl(var(--accent))] h-24"
                             {...field}
+                            value={field.value || ""}
                             data-testid="textarea-special-instructions"
                           />
                         </FormControl>

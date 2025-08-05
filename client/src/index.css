@@ -1,35 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;500;600&display=swap');
-
 :root {
   --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --foreground: hsl(340, 20%, 15%);
+  --muted: hsl(330, 25%, 96%);
+  --muted-foreground: hsl(335, 8%, 45%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --popover-foreground: hsl(340, 20%, 15%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(24, 42%, 91%);
-  --primary-foreground: hsl(139, 45%, 15%);
-  --secondary: hsl(25, 35%, 85%);
-  --secondary-foreground: hsl(24, 9.8%, 10%);
-  --accent: hsl(30, 35%, 65%);
+  --card-foreground: hsl(340, 20%, 15%);
+  --border: hsl(330, 15%, 90%);
+  --input: hsl(330, 15%, 90%);
+  --primary: hsl(330, 35%, 92%);
+  --primary-foreground: hsl(340, 20%, 15%);
+  --secondary: hsl(320, 25%, 88%);
+  --secondary-foreground: hsl(340, 15%, 20%);
+  --accent: hsl(340, 45%, 70%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
+  --ring: hsl(340, 20%, 15%);
   --radius: 0.5rem;
   
-  /* Custom Bakery Colors */
-  --warm-cream: hsl(36, 50%, 92%);
-  --golden: hsl(35, 35%, 75%);
-  --rich-brown: hsl(25, 55%, 25%);
+  /* Custom Bakery Colors with Pink Tones */
+  --warm-cream: hsl(330, 40%, 95%);
+  --golden: hsl(340, 30%, 75%);
+  --rich-brown: hsl(340, 35%, 25%);
+  --soft-pink: hsl(330, 50%, 85%);
+  --rose-pink: hsl(340, 60%, 80%);
 }
 
 .dark {
